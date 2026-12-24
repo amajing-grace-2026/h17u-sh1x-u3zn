@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d4ed8">
+<title>Amajing Prospek</title>
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="atas">
+  <a class="merek" href="#cari"><img src="icon.svg" alt="" width="30" height="30"><b>Amajing Prospek</b></a>
+  <nav id="nav" aria-label="Menu utama">
+    <a href="#cari">Cari</a><a href="#prospek">Prospek <span id="nJml"></span></a><a href="#hari">Hari ini <span id="nHari"></span></a><a href="#profil">Profil</a><a href="#atur">Atur</a>
+  </nav>
+</header>
+<main>
+  <section id="v-cari" class="view">
+    <h1>Siapa yang mau kamu tawari?</h1>
+    <form id="fCari" class="kartu form-cari">
+      <label>Jenis usaha<input name="jenis" list="dKat" required placeholder="mis. kafe, klinik, sekolah" autocomplete="off"></label>
+      <label>Lokasi<input name="lokasi" required placeholder="mis. Kayutangan, Malang" autocomplete="off"></label>
+      <label>Radius<select name="radius"><option value="1000">1 km</option><option value="2000" selected>2 km</option><option value="4000">4 km</option><option value="8000">8 km</option><option value="15000">15 km</option></select></label>
+      <label>Profil penawaran<select name="profil" id="sProfil"></select></label>
+      <label>Sumber data<select name="sumber" id="sSumber"><option value="osm">OpenStreetMap (gratis)</option><option value="google">Google Maps (pakai kunci)</option></select></label>
+      <button class="utama" id="bCari">Cari calon klien</button>
+    </form>
+    <datalist id="dKat"></datalist>
+    <div id="cInfo" aria-live="polite"></div>
+    <div class="dua" id="cHasil" hidden><div id="cDaftar"></div><div id="peta" aria-label="Peta hasil"></div></div>
+  </section>
+  <section id="v-prospek" class="view" hidden></section>
+  <section id="v-hari" class="view" hidden></section>
+  <section id="v-profil" class="view" hidden></section>
+  <section id="v-atur" class="view" hidden></section>
+</main>
+<footer>Dibuat oleh <b>Amajing Labs</b> · <a href="panduan.html">Panduan</a> · <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">Kirim masukan</a> · <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">Traktir kopi</a></footer>
+<dialog id="detail" aria-label="Detail prospek"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="berkas" hidden>
+<script src="vendor/leaflet/leaflet.js"></script><script src="inti.js"></script><script src="app.js"></script>
+</body>
+</html>

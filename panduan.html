@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Panduan Amajing Prospek</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="app.css">
+<style>main{max-width:760px}h2{font-size:1.25rem;margin:2.2rem 0 .5rem}li{margin:.35rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--garis)}.gulir{overflow-x:auto}code{background:var(--abu);padding:.1rem .35rem;border-radius:5px;overflow-wrap:anywhere}</style></head>
+<body><header class="atas"><a class="merek" href="index.html"><img src="icon.svg" alt="" width="30" height="30"><b>Amajing Prospek</b></a><a class="tombol" href="index.html" style="margin-left:auto">Buka aplikasi</a></header>
+<main><h1>Panduan Amajing Prospek</h1>
+<p>Aplikasi ini mencari usaha di sekitar suatu lokasi, menilai mana yang paling layak dihubungi, menyiapkan pesannya, lalu mengingatkan kapan harus disusul. Pesan selalu kamu sendiri yang mengirim.</p>
+
+<h2>Mulai dalam 5 langkah</h2>
+<ol><li>Di laptop, buka folder <code>prospek</code> lalu klik dua kali <b>Amajing Prospek.cmd</b>. Browser terbuka sendiri. Biarkan jendela hitamnya terbuka selama aplikasi dipakai. Di HP, cukup buka link aplikasinya.</li>
+<li>Buka <b>Profil</b>. Pilih profil yang paling mirip dengan jualanmu, isi namamu dan nama usahamu, lalu simpan.</li>
+<li>Buka <b>Cari</b>. Isi jenis usaha dan lokasi, misalnya <i>kafe</i> dan <i>Kayutangan, Malang</i>. Tekan <b>Cari calon klien</b>.</li>
+<li>Hilangkan centang yang tidak perlu, lalu tekan <b>Simpan</b>.</li>
+<li>Di <b>Prospek</b>, buka yang skornya tertinggi. Periksa pesannya, tekan <b>Buka di WhatsApp</b>, kirim, lalu kembali dan tekan <b>Ya, catat</b>.</li></ol>
+
+<h2>Memakai di HP</h2>
+<ul><li>Buka link aplikasi di Chrome (Android) atau Safari (iPhone), lalu pilih <b>Tambahkan ke layar utama</b> supaya terasa seperti aplikasi biasa.</li><li>Isi HP dan laptop <b>tidak tersambung otomatis</b>. Untuk memindahkan, tekan <b>Unduh cadangan</b> di satu perangkat dan <b>Pulihkan cadangan</b> di perangkat lain. Isi perangkat tujuan akan diganti.</li><li>Kunci Google Maps dan Gemini perlu diisi lagi di HP, karena sengaja tidak ikut cadangan.</li><li>Cek website hanya jalan di laptop, lewat Amajing Prospek.cmd.</li></ul>
+
+<h2>Dua sumber data</h2>
+<div class="gulir"><table><tr><th></th><th>OpenStreetMap</th><th>Google Maps</th></tr>
+<tr><th>Biaya</th><td>Gratis, tanpa daftar</td><td>Gratis 1.000 panggilan per bulan, setelah itu sekitar US$35 per 1.000</td></tr>
+<tr><th>Kontak</th><td>Sedikit. Saat dites untuk kafe di Kayutangan, 8 dari 66 punya kontak</td><td>Biasanya jauh lebih lengkap</td></tr>
+<tr><th>Rating dan ulasan</th><td>Tidak ada</td><td>Ada</td></tr>
+<tr><th>Peta di aplikasi</th><td>Ada</td><td>Tidak ada, dibuka lewat Google Maps</td></tr>
+<tr><th>Disimpan permanen</th><td>Ya</td><td>Tidak, lihat penjelasan di bawah</td></tr></table></div>
+<p>Satu pencarian Google memakai paling banyak 3 panggilan dan menghasilkan paling banyak 60 usaha. Harga bisa berubah, cek <a href="https://developers.google.com/maps/billing-and-pricing/pricing" target="_blank" rel="noopener">daftar harga Google</a>.</p>
+<p><b>Kenapa data Google harus dimuat ulang?</b> Aturan Google melarang isi Google Maps disimpan permanen. Aplikasi hanya menyimpan penanda tempatnya, status, catatan, pesan, dan kontak yang kamu simpan sendiri. Setelah browser ditutup, tekan <b>Muat ulang</b> di halaman Prospek. Satu prospek dihitung satu panggilan.</p>
+
+<h2 id="kunci">Membuat kunci (opsional)</h2>
+<h3>Google Maps</h3>
+<ol><li>Buka <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a>, buat proyek, dan aktifkan penagihan. Google meminta kartu pembayaran.</li><li>Cari dan aktifkan <b>Places API (New)</b>.</li><li>Di <b>Credentials</b>, buat API key. Batasi ke <b>Places API (New)</b> dan ke dua website: <code>http://localhost:8815/*</code> untuk laptop dan <code>https://amajing-grace-2026.github.io/*</code> untuk HP.</li><li>Di <b>Quotas</b>, batasi panggilan per hari, misalnya 30, supaya tidak ada tagihan yang mengejutkan.</li><li>Tempel kuncinya di menu <b>Atur</b>.</li></ol>
+<h3>Gemini, untuk pesan yang ditulis AI</h3>
+<ol><li>Buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> dan buat API key.</li><li>Tempel di menu <b>Atur</b>.</li></ol>
+<p>Tanpa kunci Gemini, pesan dibuat dari templat dengan tiga gaya. Kalau AI dipakai, data usaha dan catatanmu tentang usaha itu dikirim ke Google.</p>
+
+<h2>Membaca skor</h2>
+<p>Skor 0 sampai 100. Jingga berarti 75 ke atas, biru 50 sampai 74, abu-abu di bawah 50. Buka satu prospek untuk melihat asal angkanya.</p>
+<ul><li><b>Kecocokan</b>: jenis usahanya masuk target profilmu atau tidak. Cabang jaringan besar diturunkan karena keputusan biasanya di pusat.</li><li><b>Kontak</b>: nomor HP paling tinggi, lalu telepon kantor dan email.</li><li><b>Peluang</b>: untuk penjual website, yang websitenya belum ada atau bermasalah lebih tinggi. Untuk pemasok, usaha yang terlihat mapan lebih tinggi.</li><li><b>Ramai dan reputasi</b>: rating dan jumlah ulasan, hanya dari Google.</li><li><b>Jarak</b> dari pusat pencarian.</li></ul>
+<p>Data yang tidak ada diberi tanda <b>?</b> dan tidak ikut dihitung, jadi perhatikan juga persentase kelengkapan datanya. Bobotnya bisa kamu ubah di <b>Atur</b>.</p>
+
+<h2>Kalau kontaknya belum ada</h2>
+<ul><li>Pakai tombol <b>Google Maps</b>, <b>Google</b>, atau <b>Instagram</b> di detail prospek.</li><li>Salin bio atau halaman yang kamu temukan, lalu tempel di kotak <b>Tempel teks apa saja</b>. Nomor, email, dan Instagram diambil otomatis.</li><li>Kalau punya website, tekan <b>Cek website dan cari kontak</b>. Aplikasi membaca halaman depan dan halaman kontaknya, sekaligus mencatat masalah dasar.</li></ul>
+<p>Hasil cek website itu pemeriksaan kasar. Buka websitenya sendiri sebelum menyebut masalahnya ke calon klien.</p>
+
+<h2>Rutinitas harian</h2>
+<ul><li>Mulai dari <b>Hari ini</b>: susul yang sudah jatuh tempo, lalu hubungi prospek baru yang disarankan.</li><li>Setelah dicatat terkirim, prospek dijadwalkan untuk disusul 3 hari lagi. Jaraknya bisa diubah di <b>Atur</b>.</li><li>Kalau dibalas, ubah statusnya. Angka balasan dan deal dihitung dari status ini.</li><li><b>Rute kunjungan</b> membuka Google Maps dengan urutan singgah untuk 10 prospek teratas dari saringan yang sedang dipakai.</li></ul>
+
+<h2>Supaya aman dan sopan</h2>
+<ul><li>Batas awalnya 20 pesan per hari. Angka ini pilihan hati-hati, bukan batas resmi WhatsApp. Nomor baru sebaiknya lebih sedikit.</li><li>Ubah sedikit isi pesan untuk tiap usaha, jangan kirim teks yang sama ke semua.</li><li>Kalau ada yang menolak, pilih status <b>Jangan dihubungi</b>. Usaha itu tidak akan muncul lagi di pencarian. Jangan dihapus, karena kalau dihapus bisa muncul lagi.</li><li>Jangan jual atau sebarkan daftar kontaknya.</li></ul>
+
+<h2>Menyimpan dan memindahkan data</h2>
+<ul><li>Semua data ada di browser yang kamu pakai. Membersihkan data browser akan menghapusnya, jadi rutin tekan <b>Unduh cadangan</b> di menu Atur.</li><li><b>Unduh Excel (CSV)</b> mengikuti saringan yang sedang dipakai. Untuk prospek Google, isinya hanya link peta, catatan, dan kontak yang kamu simpan sendiri.</li><li><b>Impor CSV</b>: baris pertama berisi judul kolom, minimal <code>Nama</code>. Kolom lain: Telepon, Alamat, Email, Website, Instagram, Jenis.</li></ul>
+
+<h2>Kalau ada masalah</h2>
+<div class="gulir"><table><tr><th>Yang terjadi</th><th>Yang dilakukan</th></tr>
+<tr><td>Server peta gratis sedang penuh</td><td>Tunggu satu menit lalu cari lagi, atau kecilkan radius.</td></tr>
+<tr><td>Lokasi tidak ditemukan</td><td>Tambahkan nama kota, atau pakai nama kelurahan atau jalan.</td></tr>
+<tr><td>Hasil sedikit</td><td>Perbesar radius. Data OpenStreetMap di kota kecil memang belum lengkap.</td></tr>
+<tr><td>Cek website tidak bisa ditekan</td><td>Buka aplikasi lewat Amajing Prospek.cmd dan jangan tutup jendela hitamnya.</td></tr>
+<tr><td>Kunci Google ditolak</td><td>Pastikan Places API (New) aktif, penagihan aktif, dan alamat websitenya benar.</td></tr></table></div>
+<p class="kecil" style="margin-top:2rem">Data peta © kontributor <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Peta ditampilkan dengan <a href="vendor/leaflet/LICENSE.txt" target="_blank">Leaflet</a> (BSD-2).</p>
+</main></body></html>
